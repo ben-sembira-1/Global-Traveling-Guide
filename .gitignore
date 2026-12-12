@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.firebase
+.DS_Store
+
+# Regression screenshots (npm run regression)
+regression-output
+
+# Site content is never committed: it lives in Firestore (docs/CONTENT.md)
+content/
+*.bundle.json

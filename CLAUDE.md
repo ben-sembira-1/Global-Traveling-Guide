@@ -1,0 +1,52 @@
+# CLAUDE.md
+
+Guidance for AI agents working in this repository.
+
+- Target and requirements: [docs/TARGET.md](docs/TARGET.md). Sign-in and access: [docs/FIREBASE.md](docs/FIREBASE.md).
+  Content (places, prices, photos): [docs/CONTENT.md](docs/CONTENT.md).
+- Stack: Vite + React + TypeScript (strictest settings), Firebase Auth (Google sign-in) + Firestore, deployed to
+  GitHub Pages.
+- **Access is enforced by `firestore.rules`, never by the page.** The site's content (places, seasons, prices,
+  attractions, photos) is never committed to this repository and never bundled into the build: approved users
+  read it from Firestore, and the rules decide who may read it. Anything the page hides or shows is cosmetic.
+  Every new collection or field must be covered by the rules and by `firestore.rules.test.ts`; never loosen a
+  rule to make the UI work.
+- Content files (`content/`, `*.bundle.json`) are git-ignored; don't add them, paste them into tests or move them
+  into `public/`. Development builds use the small sample in `src/content/sample.ts` instead.
+- Photos must be free-licensed (Creative Commons, public domain) with the author and license credited in the site.
+- Keep TypeScript and ESLint strict; do not disable rules to make code pass.
+- Never commit keys or other secrets (`.env.local` is git-ignored). gitleaks blocks them in pre-commit and CI; do
+  not bypass it (`--no-verify`, allowlists) to get a commit through.
+- Before committing: `pre-commit run --all-files`, `npm test`, `npm run build`.
+- Changes reach `master` only via PRs. A PR's version comes from its label (`release:patch|minor|major`, exactly
+  one): `version-check` computes it from `master` and the latest tag and commits it to the branch; don't bump
+  `package.json` by hand. Merging tags the release and deploys GitHub Pages. Never force-push. See
+  [docs/CI-AGENT.md](docs/CI-AGENT.md).
+- **Tasks for the owner** (console settings, secrets/variables, publishing rules, anything you can't do yourself)
+  go on the PR as **review comment threads** on the relevant diff lines (`gh api .../pulls/<n>/reviews` with
+  `comments`), one task per thread, with the exact steps. `master` requires conversation resolution, so the PR
+  can't merge until each one is resolved. Don't repeat them in the PR description.
+- **Change the Claude job (`.github/workflows/pr-agent.yml`) only in its own PR**: the job and the docs that
+  describe it, no app changes. The
+  Claude app only runs a workflow file identical to the one on `master`; in any other PR a changed file makes the
+  action fail with "Workflow validation failed", so that PR gets no `agent-verdict`. Keep the file byte-identical
+  to `master` in every other PR.
+- **PRs open as drafts.** The owner finishes one by adding the `agent:finish` label: CI runs the regression and
+  Claude does the evaluation and description below and sets the required `agent-verdict` status
+  ([docs/CI-AGENT.md](docs/CI-AGENT.md)). Working locally, do the same by hand: before marking a PR ready, run the
+  regression (`npm run regression`, see
+  [docs/REGRESSION.md](docs/REGRESSION.md)): every scenario in `regression/scenarios.ts`, in a desktop and a phone
+  layout, compared with `master`.
+  Evaluate every comparison sheet yourself, and do the **controls check** of
+  [docs/REGRESSION.md](docs/REGRESSION.md#controls-check) on every full-size image: every button, control and menu
+  fully visible, about 8px or more from its container's edges and from its neighbours, even when `master` has the
+  same problem. Never claim the check for images you didn't open. The PR description is, in order: the new version as its top header (`# vX.Y.Z`); text; big screenshots of the
+  features the PR adds (desktop and phone); a **Regression** section that starts with **one bullet list of every
+  difference from `master` (and its commit), each with why it is OK and expected**, then a statement that you
+  evaluated the images against `master`, then the small images (linking to full size). Keep
+  `regression/scenarios.ts` up to date when UI states are added or change.
+  `gh` can't upload images, so commit them to the `pr-assets` branch under `pr-<number>/` with
+  `scripts/upload-pr-assets.sh <number>` (a separate orphan branch; never force-push it). Images there are stored in Git LFS (its
+  `.gitattributes`), so embed them with
+  `https://media.githubusercontent.com/media/ben-sembira-1/Global-Traveling-Guide/pr-assets/pr-<number>/<file>`;
+  `raw.githubusercontent.com` serves the LFS pointer, not the image.

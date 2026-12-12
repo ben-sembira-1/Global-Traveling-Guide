@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0f1513);
+  --ink: light-dark(#15201c, #e9efeb);
+  --night: #0f201b;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 Archivo,
+    system-ui,
+    sans-serif;
+}
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  padding: 20px;
+}
+.card {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 28px;
+  max-width: 440px;
+  width: 100%;
+}
+.card h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  line-height: 1.1;
+}
