@@ -1,7 +1,7 @@
 {
   "name": "global-traveling-guide",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Every country's greatest adventures on a month-by-month timeline, for signed-in, approved users only",
   "type": "module",
   "license": "UNLICENSED",
