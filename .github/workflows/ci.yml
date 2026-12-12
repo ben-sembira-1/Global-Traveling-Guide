@@ -37,5 +37,12 @@ jobs:
         run: pre-commit run gitleaks-history --hook-stage manual --all-files
       - name: Unit tests
         run: npm test
+      # The access control is firestore.rules: test it in the Firestore emulator (needs Java).
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Firestore rules tests (emulator)
+        run: npm run test:rules
       - name: Build
         run: npm run build

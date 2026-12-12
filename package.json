@@ -18,7 +18,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "regression": "node regression/run.ts"
+    "regression": "node regression/run.ts",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-global-traveling-guide 'vitest run --config vitest.rules.config.ts'",
+    "bundle": "node scripts/make-bundle.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",
@@ -27,6 +29,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.65.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -38,6 +41,7 @@
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "firebase-tools": "^15.39.0",
     "globals": "^17.14.0",
     "jiti": "^2.7.0",
     "jsdom": "^29.1.1",

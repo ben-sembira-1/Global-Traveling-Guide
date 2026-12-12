@@ -35,3 +35,231 @@ body {
   font-size: 28px;
   line-height: 1.1;
 }
+.card-brand {
+  font-weight: 800;
+  color: #f47230;
+  margin-bottom: 10px;
+}
+.card p {
+  margin: 0 0 16px;
+}
+.muted {
+  color: light-dark(#5b6762, #9aa7a1);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid light-dark(#cfd8d3, #33403b);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0 8px 8px 0;
+}
+.btn.primary {
+  background: #f47230;
+  border-color: #f47230;
+  color: #fff;
+}
+.btn.danger {
+  color: light-dark(#a3271f, #ff8c7a);
+  border-color: currentColor;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.gis-button {
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+
+/* Header controls (in the dark hero) */
+.topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.topbar-btn.active {
+  background: #fff;
+  color: #0f201b;
+}
+.badge {
+  background: #f47230;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 1px 7px;
+}
+.user-menu {
+  position: relative;
+}
+.user-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+.user-menu summary::-webkit-details-marker {
+  display: none;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f47230;
+  color: #fff;
+  font-weight: 800;
+  flex: none;
+}
+.user-menu .menu {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  z-index: 20;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid light-dark(#e3e8e5, #26302c);
+  border-radius: 12px;
+  padding: 12px 12px 4px;
+  min-width: 240px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+.menu-email {
+  font-size: 14px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+/* Admin center */
+.admin-bar {
+  background: #0f201b;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+}
+.admin-center {
+  padding: 24px 20px 60px;
+}
+.admin-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.admin-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin-title h1 {
+  font-size: 34px;
+  margin: 0;
+}
+.admin-card {
+  border: 1px solid light-dark(#e3e8e5, #26302c);
+  border-radius: 14px;
+  padding: 16px 18px 10px;
+  margin-top: 18px;
+}
+.admin-card h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+.admin-card .count {
+  font-size: 14px;
+  background: light-dark(#eef2ef, #1c2421);
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-left: 6px;
+}
+.admin-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.admin-card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-top: 1px solid light-dark(#e3e8e5, #26302c);
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.person-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.person-text b {
+  font-size: 16px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+}
+.actions .btn {
+  margin: 4px 0 4px 8px;
+}
+.admin-error {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: light-dark(#fde8e6, #3a1a17);
+  color: light-dark(#a3271f, #ff8c7a);
+}
+.invite {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.invite input {
+  flex: 1 1 240px;
+  height: 44px;
+  border: 1px solid light-dark(#cfd8d3, #33403b);
+  border-radius: 10px;
+  padding: 0 12px;
+  font: inherit;
+  background: var(--bg);
+  color: inherit;
+}
+.invite .btn {
+  margin: 0;
+}
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.file:focus-within .btn {
+  outline: 3px solid #f47230;
+}
+.admin-message {
+  font-weight: 600;
+}

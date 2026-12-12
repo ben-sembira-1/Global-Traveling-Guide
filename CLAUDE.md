@@ -9,7 +9,7 @@ Guidance for AI agents working in this repository.
 - **Access is enforced by `firestore.rules`, never by the page.** The site's content (places, seasons, prices,
   attractions, photos) is never committed to this repository and never bundled into the build: approved users
   read it from Firestore, and the rules decide who may read it. Anything the page hides or shows is cosmetic.
-  Every new collection or field must be covered by the rules and by `firestore.rules.test.ts`; never loosen a
+  Every new collection or field must be covered by the rules and by `rules/firestore.rules.test.ts` (`npm run test:rules`, in the Firestore emulator; CI runs it); never loosen a
   rule to make the UI work.
 - Content files (`content/`, `*.bundle.json`) are git-ignored; don't add them, paste them into tests or move them
   into `public/`. Development builds use the small sample in `src/content/sample.ts` instead.
