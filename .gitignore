@@ -12,5 +12,5 @@ coverage
 regression-output
 
 # Site content is never committed: it lives in Firestore (docs/CONTENT.md)
-content/
+/content/
 *.bundle.json
